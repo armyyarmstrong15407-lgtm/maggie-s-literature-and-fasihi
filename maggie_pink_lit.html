@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Maggie's KCSE Lit Hub | Cinematic Pink Edition</title>
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1a0b1f 0%, #2d1a36 50%, #1a0b1f 100%);
+            color: #f5e6f0;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Cinematic Pink Hero */
+        .hero {
+            background: linear-gradient(135deg, #ff2b6d 0%, #c9184a 50%, #800f3f 100%);
+            color: white;
+            padding: 4rem 0 4rem 0;
+            border-radius: 0 0 3rem 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 40px rgba(255, 43, 109, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "✨";
+            position: absolute;
+            font-size: 300px;
+            opacity: 0.08;
+            bottom: -50px;
+            right: -50px;
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero h1 i {
+            background: rgba(255,255,255,0.2);
+            padding: 0.7rem;
+            border-radius: 60px;
+            font-size: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            opacity: 0.95;
+            max-width: 650px;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-top: 1.2rem;
+        }
+
+        .kcse-banner {
+            background: linear-gradient(90deg, #ff2b6d, #c9184a);
+            color: white;
+            text-align: center;
+            padding: 0.75rem;
+            border-radius: 60px;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(255, 43, 109, 0.3);
+        }
+
+        /* Toolbar */
+        .toolbar {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tool-btn {
+            background: rgba(255, 43, 109, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid #ff2b6d;
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #ffb3d1;
+        }
+
+        .tool-btn i {
+            color: #ff2b6d;
+        }
+
+        .tool-btn:hover {
+            background: #ff2b6d;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 43, 109, 0.4);
+        }
+
+        .tool-btn:hover i {
+            color: white;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 2.5rem 0 1.8rem 0;
+            border-left: 5px solid #ff2b6d;
+            padding-left: 1.2rem;
+            color: #ffb3d1;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Detailed Book Card */
+        .book-card {
+            background: rgba(30, 15, 35, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 43, 109, 0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .book-card:hover {
+            transform: translateY(-8px);
+            border-color: #ff2b6d;
+            box-shadow: 0 20px 40px rgba(255, 43, 109, 0.2);
+        }
+
+        .compulsory-flag {
+            background: linear-gradient(135deg, #ff2b6d, #c9184a);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .optional-flag {
+            background: rgba(255, 43, 109, 0.3);
+            border: 1px solid #ff2b6d;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .book-icon {
+            font-size: 2.8rem;
+            background: rgba(255, 43, 109, 0.15);
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            margin-bottom: 1.2rem;
+            color: #ff6b9d;
+        }
+
+        .book-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            font-family: 'Playfair Display', serif;
+            color: #ffcce0;
+        }
+
+        .book-author {
+            font-weight: 500;
+            color: #ff8fb3;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .genre-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        /* Detailed Info Sections */
+        .info-block {
+            background: rgba(0,0,0,0.3);
+            border-radius: 1rem;
+            padding: 0.8rem;
+            margin: 0.8rem 0;
+        }
+
+        .info-block h4 {
+            color: #ff8fb3;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .info-block p, .info-block li {
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .theme-list, .character-list, .device-list {
+            list-style: none;
+            margin-top: 0.3rem;
+        }
+
+        .theme-list li, .character-list li, .device-list li {
+            font-size: 0.8rem;
+            padding: 0.2rem 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .theme-list li i, .character-list li i, .device-list li i {
+            color: #ff2b6d;
+            font-size: 0.7rem;
+        }
+
+        .synopsis {
+            font-size: 0.85rem;
+            margin: 0.8rem 0;
+            line-height: 1.5;
+            color: #e0cce8;
+        }
+
+        .chapter-guide {
+            font-size: 0.8rem;
+            background: rgba(255, 43, 109, 0.1);
+            padding: 0.6rem;
+            border-radius: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .btn-small {
+            background: rgba(255, 43, 109, 0.2);
+            border: 1px solid #ff2b6d;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #ffb3d1;
+            width: 100%;
+        }
+
+        .btn-small:hover {
+            background: #ff2b6d;
+            color: white;
+        }
+
+        /* Quiz Section */
+        .quiz-section {
+            background: rgba(30, 15, 35, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 1.8rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 2px solid #ff2b6d;
+            box-shadow: 0 10px 30px rgba(255, 43, 109, 0.2);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 0.8rem 1rem;
+            margin: 0.5rem 0;
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid rgba(255, 43, 109, 0.3);
+        }
+
+        .quiz-option:hover {
+            background: rgba(255, 43, 109, 0.2);
+            border-color: #ff2b6d;
+        }
+
+        .quiz-option.selected {
+            background: #ff2b6d;
+            color: white;
+        }
+
+        .quiz-feedback {
+            margin: 1rem 0;
+            padding: 0.8rem;
+            border-radius: 1rem;
+        }
+
+        .quiz-feedback.correct {
+            background: rgba(0, 255, 100, 0.2);
+            border: 1px solid #00ff64;
+            color: #a0ffc0;
+        }
+
+        .quiz-feedback.wrong {
+            background: rgba(255, 0, 50, 0.2);
+            border: 1px solid #ff2b6d;
+            color: #ffb3d1;
+        }
+
+        .quote-box {
+            background: rgba(255, 43, 109, 0.1);
+            border: 1px solid #ff2b6d;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin: 2.5rem 0;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .refresh-quote {
+            background: #ff2b6d;
+            border: none;
+            padding: 0.5rem 1.4rem;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            color: white;
+        }
+
+        footer {
+            background: #0a0510;
+            color: #a0668a;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            border-radius: 2rem 2rem 0 0;
+            text-align: center;
+        }
+
+        @media (max-width: 800px) {
+            .container { padding: 0 1rem; }
+            .hero h1 { font-size: 2rem; }
+            .section-title { font-size: 1.6rem; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .book-title { font-size: 1.3rem; }
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="container">
+        <h1><i class="fas fa-film"></i> Maggie's KCSE Lit Hub</h1>
+        <p>🎬 Cinematic Pink Edition • Form Four • 8-4-4 Curriculum<br>Complete revision guide — summaries, characters, themes, stylistic devices, and exam tips</p>
+        <div class="badge"><i class="fas fa-star"></i> For Maggie — read, revise, conquer KCSE! 💕</div>
+    </div>
+</div>
+
+<div class="container">
+    
+    <div class="toolbar">
+        <button id="downloadPdfBtn" class="tool-btn"><i class="fas fa-download"></i> 📄 Download Full Notes</button>
+        <button id="scrollToQuizBtn" class="tool-btn"><i class="fas fa-question-circle"></i> 📝 Take Quiz</button>
+    </div>
+
+    <div class="kcse-banner">
+        ⭐⭐⭐ COMPULSORY TEXTS — MUST READ FOR KCSE 2022–2026 ⭐⭐⭐
+    </div>
+
+    <!-- Compulsory Texts Section -->
+    <div class="section-title">
+        <i class="fas fa-crown" style="margin-right: 12px; color:#ff2b6d;"></i> Compulsory Set Books
+    </div>
+    <div class="cards-grid" id="compulsory-cards"></div>
+
+    <!-- Optional Texts Section -->
+    <div class="section-title">
+        <i class="fas fa-book" style="margin-right: 12px;"></i> Optional Texts (School Selection)
+    </div>
+    <div class="cards-grid" id="optional-cards"></div>
+
+    <!-- Kiswahili Fasihi Section -->
+    <div class="section-title">
+        <i class="fas fa-language"></i> Kiswahili Fasihi (KCSE)
+    </div>
+    <div class="cards-grid" id="kiswahili-cards"></div>
+
+    <!-- QUIZ SECTION -->
+    <div class="quiz-section" id="quizSection">
+        <div class="quiz-header">
+            <h3><i class="fas fa-puzzle-piece"></i> 🎬 KCSE Literature Quiz — Test Yourself!</h3>
+            <span style="color: #ff8fb3;">✨ Maggie's Challenge ✨</span>
+        </div>
+        <div id="quizContainer"></div>
+    </div>
+
+    <!-- Revision Tips Box -->
+    <div class="quote-box">
+        <div class="quote-text">
+            <i class="fas fa-lightbulb" style="margin-right: 8px; color:#ff2b6d;"></i> 
+            <span id="quoteText">"KCSE tip: Always connect themes to specific characters and scenes."</span>
+        </div>
+        <button id="newQuoteBtn" class="refresh-quote"><i class="fas fa-sync-alt"></i> New Revision Tip</button>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>💖 Maggie's Cinematic Pink Literature Hub — Form Four KCSE Revision 💖</p>
+        <p style="font-size: 0.75rem; margin-top: 0.5rem;">📚 Complete notes: Summaries | Characters | Themes | Stylistic Devices | Chapter Guides | Essay Tips</p>
+    </div>
+</footer>
+
+<script>
+    // ============================================
+    // DETAILED LITERATURE DATA (Full Information)
+    // ============================================
+    
+    const compulsoryBooks = [
+        { 
+            title: "Fathers of Nations", 
+            author: "Paul B. Vitta", 
+            genre: "Novel", 
+            status: "compulsory",
+            synopsis: "A satirical novel set in an African country where a group of PhDs, known as 'The Scholars', are tasked by the African Union to find solutions to Africa's persistent problems. The novel exposes corruption, poor leadership, betrayal among leaders, and ultimately the hope that lies in the youth of Africa.",
+            fullSummary: "The story follows Prof. Kimani and his team of experts as they travel across Africa presenting their 'Path to Redemption' plan. However, dictators and corrupt leaders sabotage their efforts. The novel ends with a glimmer of hope as the youth rise up to demand change.",
+            themes: ["Pan-Africanism & Unity", "Corruption & Bad Governance", "Youth as Change Makers", "Betrayal by Leaders", "Hope & Renewal", "Colonial Legacy", "Education as Liberation"],
+            characters: [
+                "Prof. Kimani — The lead scholar, idealistic and determined",
+                "The PhDs — Various experts representing different ideologies",
+                "African Dictators — Selfish leaders who block progress",
+                "The Youth — Symbol of hope and future change",
+                "The Villagers — Ordinary people suffering under bad leadership"
+            ],
+            stylisticDevices: ["Satire", "Irony", "Symbolism", "Humor", "Allegory", "Hyperbole"],
+            chapterGuide: "Part 1: The problem — Part 2: The solution proposed — Part 3: Betrayal and sabotage — Part 4: Youth awakening",
+            essayTip: "Discuss how Vitta uses satire to expose leadership failures. Compare the idealism of the youth versus the corruption of the old guard.",
+            keyQuotes: "\"Africa's problem is not lack of solutions, but lack of will.\" — Prof. Kimani"
+        },
+        { 
+            title: "The Samaritan", 
+            author: "John Lara", 
+            genre: "Play", 
+            status: "compulsory",
+            synopsis: "A mysterious stranger arrives in the corrupt village of Sungusungu and exposes the hypocrisy of its leaders. The play explores themes of greed, justice, and redemption through dramatic irony and witty dialogue.",
+            fullSummary: "The village council, led by the Mayor, is deeply corrupt — they steal public funds and oppress the poor. A stranger appears and claims to be 'The Samaritan'. Through clever manipulation, he reveals their crimes one by one in a dramatic court scene. The play ends with the leaders humiliated and the villagers empowered.",
+            themes: ["Hypocrisy", "Greed & Corruption", "Redemption & Justice", "Truth vs Lies", "Power Abuse", "Community Awakening", "Sacrifice"],
+            characters: [
+                "The Samaritan — Mysterious stranger, saviour figure",
+                "The Mayor — Corrupt leader, greedy and arrogant",
+                "Councilors — Weak followers of the Mayor",
+                "Villagers — The oppressed masses",
+                "The Judge — Symbol of justice"
+            ],
+            stylisticDevices: ["Dramatic Irony", "Suspense", "Satire", "Symbolism (The Samaritan as Christ figure)", "Foreshadowing", "Comic Relief"],
+            chapterGuide: "Act 1: Introduction of corruption — Act 2: Arrival of Samaritan — Act 3: Exposé and trial — Act 4: Redemption",
+            essayTip: "Analyze the Samaritan as a Christ-like figure. How does dramatic irony create tension? Focus on the turning point where hypocrisy is exposed.",
+            keyQuotes: "\"The greatest prison is the one we build for ourselves with lies.\" — The Samaritan"
+        }
+    ];
+
+    const optionalBooks = [
+        { 
+            title: "Artist of the Floating World", 
+            author: "Kazuo Ishiguro", 
+            genre: "Optional Novel", 
+            status: "optional",
+            synopsis: "Set in post-WWII Japan, an aging artist named Masuji Ono reflects on his past, his role in promoting Japanese nationalism, and the consequences of his pride and misplaced loyalty.",
+            fullSummary: "Ono was once a celebrated artist who created propaganda for imperial Japan. After Japan's defeat, he is haunted by guilt. Through his memories, we see his journey from pride to humility as he comes to terms with his past mistakes. The 'floating world' represents both the pleasure district he loved and the illusion of his former beliefs.",
+            themes: ["Memory & Self-deception", "Pride & Fall", "Guilt & Atonement", "Generational Conflict", "Changing Values in Post-War Japan", "Art vs Politics", "Illusion vs Reality"],
+            characters: [
+                "Masuji Ono — Unreliable narrator, aging artist",
+                "Noriko — His daughter, worried about marriage prospects",
+                "Setsuko — Older daughter, practical",
+                "Matsuda — Ono's former mentor",
+                "Kuroda — Ono's former student, betrayed by him"
+            ],
+            stylisticDevices: ["Unreliable Narrator", "Flashback", "Foreshadowing", "Symbolism (Floating World)", "Subtle Irony", "First-person Narration"],
+            chapterGuide: "Chapters alternate between present (post-war) and flashbacks to Ono's youth and glory days.",
+            essayTip: "How does Ishiguro use an unreliable narrator? Discuss the 'floating world' as a metaphor for self-deception. Focus on Ono's gradual realization of his mistakes.",
+            keyQuotes: "\"An artist's duty is to capture the truth, not to serve the state.\" — Matsuda"
+        },
+        { 
+            title: "A Silent Song and Other Stories", 
+            author: "Edited by Godwin Siundu", 
+            genre: "Short Stories", 
+            status: "optional",
+            synopsis: "An anthology of contemporary African short stories exploring silence, oppression, resilience, identity, and the struggle for dignity in modern Africa.",
+            fullSummary: "The collection features multiple stories from various African authors. Each story deals with characters who are marginalized, silenced, or oppressed — yet they find ways to resist, hope, and sing their silent songs. Key stories include titles exploring urban poverty, gender violence, political repression, and cultural identity.",
+            themes: ["Silence as Resistance", "Oppression & Power", "Marginalization of Women", "Urban Poverty", "Hope & Resilience", "Identity Crisis", "Corruption"],
+            characters: ["Varied across stories — each story has unique protagonists facing different struggles"],
+            stylisticDevices: ["Symbolism", "Stream of Consciousness", "Imagery", "Metaphor", "Irony", "Minimalist Prose"],
+            chapterGuide: "Read each story independently. Focus on the opening and closing paragraphs for thematic statements.",
+            essayTip: "Look for symbolism throughout — silence represents both powerlessness AND strategic resistance. Compare two stories' treatment of a common theme like poverty or gender.",
+            keyQuotes: "\"Sometimes the loudest voices are the ones that never speak.\" — From the title story"
+        },
+        { 
+            title: "A Parliament of Owls", 
+            author: "Adipo Sidang", 
+            genre: "Optional Play", 
+            status: "optional",
+            synopsis: "A witty Kenyan play using animal characters — owls, doves, eagles, and others — to critique political succession, power abuse, electoral fraud, and foolish leadership in modern Africa.",
+            fullSummary: "In an animal kingdom, the aging leader Owl is planning his succession. Various animals campaign, scheme, betray, and fight for power. The play hilariously exposes the absurdities of African politics — rigged elections, corruption, and the manipulation of the masses.",
+            themes: ["Power & Deceit", "Greed for Power", "Political Succession", "Electoral Fraud", "Foolish Leadership", "Justice & Injustice", "Citizen Apathy"],
+            characters: [
+                "Owl — The aging, power-hungry dictator",
+                "Dove — Represents peace, often naïve",
+                "Eagle — Proud, ambitious, dangerous",
+                "Parrot — The loudmouth who only repeats others",
+                "Other birds — Various animal characters representing different political figures"
+            ],
+            stylisticDevices: ["Allegory", "Satire", "Humor", "Animal Symbolism", "Exaggeration", "Dialogue", "Caricature"],
+            chapterGuide: "The play is structured in scenes following the campaign and election process.",
+            essayTip: "How does the playwright use allegory to comment on Kenyan politics? Identify which animal represents which real-life political figure or group.",
+            keyQuotes: "\"In the parliament of owls, the wise are silent and the foolish speak.\""
+        }
+    ];
+
+    const kiswahiliBooks = [
+        { 
+            title: "Bembea", 
+            author: "Dr. Timothy Moriasi", 
+            genre: "Tamthilia (Play)",
+            synopsis: "Tamthilia inayozungumzia mapambano ya kisiasa na ukombozi wa wanawake. Inaangazia unyonyaji, siya chafu, na ukombozi wa wanyonge.",
+            fullSummary: "Bembea ni mwanamke jasiri anayepigania haki za wanawake na wanyonge katika jamii. Anakabiliana na viongozi wakorofi wanaotumia madaraka kwa ubinafsi. Tamthilia inaishia kwa matumaini ya mageuzi.",
+            themes: ["Ukombozi wa Wanawake", "Unyonyaji", "Siyasa Chafu", "Haki na Sheria", "Upinzani", "Uongozi Mbaya", "Mageuzi ya Jamii"],
+            characters: [
+                "Bembea — Shujaa mwanamke, mwanaharakati",
+                "Viongozi Wakorofi — Wanaotumia madaraka vibaya",
+                "Wanawake Wazalendo — Wasaidizi wa Bembea",
+                "Wanyonge — Watu wanaoteswa na uongozi mbaya"
+            ],
+            stylisticDevices: ["Ishara (Symbolism)", "Tashihisi (Personification)", "Kinaya (Irony)", "Drama", "Mazungumzo", "Mfano (Allegory)"],
+            chapterGuide: "Sehemu tatu: Utangulizi wa shida — Mapambano — Ushindi na matumaini",
+            essayTip: "Jadili jinsi mwandishi anavyotumia ishara (symbolism) kuwasilisha ukombozi. Bembea yenyewe ni ishara ya upinzani na nguvu ya mwanamke.",
+            keyQuotes: "\"Hakuna ukombozi bila vita. Hakuna vita bila wanawake.\" — Bembea"
+        },
+        { 
+            title: "Nguu za Jadi", 
+            author: "Prof. Clara Momanyi", 
+            genre: "Riwaya (Novel)",
+            synopsis: "Riwaya inayoangazia mapambano kati ya mila potofu na maendeleo. Inahusu unyanyasaji wa wanawake na watoto kupitia mila kama ukeketaji na ndoa za utotoni.",
+            fullSummary: "Hadithi inamfuata Maria, msichana anayekabiliana na mila potofu za kijijini kwao. Anapambana na wazee wanaotaka kumnyanyasa na kumuoa kwa lazima. Kwa usaidizi wa elimu, anafanikiwa kukomboa jamii yake.",
+            themes: ["Mila Potofu", "Usawa wa Kijinsia", "Unyanyasaji wa Wanawake", "Mabadiliko ya Kijamii", "Elimu kama Ukombozi", "Ndoa za Utotoni", "Ukeketaji"],
+            characters: [
+                "Maria — Shujaa msichana anayepigania haki zake",
+                "Wazee wa Kijiji — Wanazuia mabadiliko",
+                "Vijana Wanawake — Wanaoathiriwa na mila potofu",
+                "Wanaharakati — Wasaidizi wa mabadiliko"
+            ],
+            stylisticDevices: ["Taswira (Imagery)", "Tashibiha (Simile)", "Kinaya (Irony)", "Mazungumzo", "Urari (Parallelism)"],
+            chapterGuide: "Sura za mwanzo: utangulizi wa mila. Sura za kati: mapambano. Sura za mwisho: ushindi na mageuzi.",
+            essayTip: "Eleza jinsi mwandishi anavyopinga ukeketaji na ndoa za utotoni. Linganisha mitazamo ya vijana na wazee kuhusu mila potofu.",
+            keyQuotes: "\"Mila za kinyama zinapaswa kufa, si watoto wetu.\" — Maria"
+        },
+        { 
+            title: "Mapambazuko ya Machweo na Hadithi Nyingine", 
+            author: "Mch. Mwinyihatibu", 
+            genre: "Hadithi Fupi",
+            synopsis: "Mkusanyiko wa hadithi fupi zinazoburudisha na kufundisha kuhusu uhai wa Kiafrika — ujanja, ukweli, jamii, na maadili.",
+            fullSummary: "Hadithi mbalimbali zinazohusu wanyama na watu. Kila hadithi ina funzo la kimaadili. Hadithi kuu — 'Mapambazuko ya Machweo' — inahusu mabadiliko na matumaini hata wakati wa magumu.",
+            themes: ["Ujanja na Hekima", "Ukweli na Uwongo", "Jamii na Ushirikiano", "Maadili", "Ushindi wa Wanyonge", "Mabadiliko"],
+            characters: ["Wanyama kama sungura, simba, fisi", "Watu wa kawaida", "Wajanja wa kijiji"],
+            stylisticDevices: ["Tanakali (Onomatopoeia)", "Tashibiha", "Taswira", "Kinaya", "Hadithi Ndani ya Hadithi"],
+            chapterGuide: "Hadithi fupi kumi — soma hadithi moja kwa wakati na tafakari funzo lake.",
+            essayTip: "Chambua jinsi hadithi za wanyama zinavyofundisha maadili. Je, ujanja hulipa au huumiza? Linganisha hadithi mbili tofauti.",
+            keyQuotes: "\"Wanyonge hushinda kwa akili, si kwa nguvu.\""
+        }
+    ];
+
+    // Helper function to create detailed cards
+    function createDetailedBookCard(book) {
+        const themeItems = book.themes.map(t => `<li><i class="fas fa-feather-alt"></i> ${t}</li>`).join('');
+        const characterItems = book.characters.map(c => `<li><i class="fas fa-user"></i> ${c}</li>`).join('');
+        const deviceItems = book.stylisticDevices ? book.stylisticDevices.map(d => `<li><i class="fas fa-palette"></i> ${d}</li>`).join('') : '';
+        
+        let statusHtml = '';
+        if (book.status === 'compulsory') statusHtml = `<div class="compulsory-flag"><i class="fas fa-check-circle"></i> COMPULSORY — KCSE</div>`;
+        else if (book.status === 'optional') statusHtml = `<div class="optional-flag"><i class="fas fa-layer-group"></i> Optional (School choice)</div>`;
+        
+        return `
+            <div class="book-card">
+                <div class="book-icon"><i class="fas ${book.genre.includes('Play') ? 'fa-mask' : (book.genre.includes('Hadithi') ? 'fa-book-open' : 'fa-book')}"></i></div>
+                ${statusHtml}
+                <div class="book-title">${book.title}</div>
+                <div class="book-author">by ${book.author}</div>
+                <div class="genre-badge">${book.genre}</div>
+                
+                <div class="info-block">
+                    <h4><i class="fas fa-align-left"></i> 📖 SYNOPSIS</h4>
+                    <p class="synopsis">${book.synopsis}</p>
+                </div>
+                
+                <div class="info-block">
+                    <h4><i class="fas fa-list-ul"></i> 🎯 MAJOR THEMES</h4>
+                    <ul class="theme-list">${themeItems}</ul>
+                </div>
+                
+                <div class="info-block">
+                    <h4><i class="fas fa-users"></i> 👥 KEY CHARACTERS</h4>
+                    <ul class="character-list">${characterItems}</ul>
+                </div>
+                
+                ${book.stylisticDevices ? `
+                <div class="info-block">
+                    <h4><i class="fas fa-pen-fancy"></i> ✍️ STYLISTIC DEVICES</h4>
+                    <ul class="device-list">${deviceItems}</ul>
+                </div>` : ''}
+                
+                ${book.chapterGuide ? `
+                <div class="chapter-guide">
+                    <i class="fas fa-layer-group"></i> <strong>📚 Chapter/Act Guide:</strong> ${book.chapterGuide}
+                </div>` : ''}
+                
+                ${book.keyQuotes ? `
+                <div class="chapter-guide" style="margin-top: 8px;">
+                    <i class="fas fa-quote-right"></i> <strong>💬 Key Quote:</strong> ${book.keyQuotes}
+                </div>` : ''}
+                
+                <div class="chapter-guide" style="background: rgba(255,43,109,0.15); margin-top: 8px;">
+                    <i class="fas fa-graduation-cap"></i> <strong>🎓 KCSE Essay Tip:</strong> ${book.essayTip}
+                </div>
+            </div>
+        `;
+    }
+
+    // Render all books
+    function renderAllBooks() {
+        const compulsoryContainer = document.getElementById('compulsory-cards');
+        const optionalContainer = document.getElementById('optional-cards');
+        const kiswahiliContainer = document.getElementById('kiswahili-cards');
+        
+        compulsoryContainer.innerHTML = compulsoryBooks.map(createDetailedBookCard).join('');
+        optionalContainer.innerHTML = optionalBooks.map(createDetailedBookCard).join('');
+        kiswahiliContainer.innerHTML = kiswahiliBooks.map(createDetailedBookCard).join('');
+    }
+
+    // Quiz Questions (expanded)
+    const quizQuestions = [
+        { q: "In 'Fathers of Nations', what is the name given to the group of experts trying to solve Africa's problems?", 
+          opts: ["The Elders", "The Scholars", "The PhDs", "The Think Tank"], correct: 2 },
+        { q: "What does The Samaritan expose in the village of Sungusungu?", 
+          opts: ["A hidden treasure", "Hypocrisy and corruption", "A love affair", "An ancient secret"], correct: 1 },
+        { q: "Who wrote 'Artist of the Floating World'?", 
+          opts: ["Paul B. Vitta", "John Lara", "Kazuo Ishiguro", "Adipo Sidang"], correct: 2 },
+        { q: "What genre is 'A Parliament of Owls'?", 
+          opts: ["Novel", "Short story collection", "Play", "Poetry anthology"], correct: 2 },
+        { q: "Bembea ni tamthilia inayohusu nini?", 
+          opts: ["Mapenzi ya kimapenzi", "Ukombozi wa wanawake na siasa", "Safari za nje ya nchi", "Elimu ya jadi"], correct: 1 },
+        { q: "In 'Fathers of Nations', which group represents hope for Africa's future?", 
+          opts: ["The dictators", "The youth", "The PhDs", "The foreigners"], correct: 1 },
+        { q: "What literary device is dominant in 'The Samaritan'?", 
+          opts: ["Dramatic irony", "Hyperbole", "Alliteration", "Flashback"], correct: 0 },
+        { q: "Nguu za Jadi inahusika na mapambano dhidi ya nini?", 
+          opts: ["Ulevi", "Mila potofu kama ukeketaji", "Ufisadi wa kisiasa", "Ujinga wa vijana"], correct: 1 },
+        { q: "What does the 'floating world' represent in Ishiguro's novel?", 
+          opts: ["Physical ocean", "Illusion and self-deception", "A real city in Japan", "The art world only"], correct: 1 },
+        { q: "Who is the main protagonist in 'Bembea'?", 
+          opts: ["Maria", "Bembea", "Owl", "Noriko"], correct: 1 }
+    ];
+
+    let currentQuestion = 0;
+    let userAnswers = [];
+
+    function loadQuiz() {
+        if (currentQuestion >= quizQuestions.length) {
+            showResults();
+            return;
+        }
+        const q = quizQuestions[currentQuestion];
+        let html = `<div class="quiz-question"><strong>${currentQuestion+1}. ${q.q}</strong></div>`;
+        q.opts.forEach((opt, idx) => {
+            const isSelected = (userAnswers[currentQuestion] === idx);
+            html += `<div class="quiz-option ${isSelected ? 'selected' : ''}" data-opt="${idx}">${String.fromCharCode(65+idx)}. ${opt}</div>`;
+        });
+        html += `<div id="quizFeedback" class="quiz-feedback"></div>`;
+        html += `<div style="display: flex; justify-content: space-between; margin-top: 1rem;">
+                    <button id="quizPrevBtn" class="btn-small" ${currentQuestion === 0 ? 'disabled' : ''}>⬅ Previous</button>
+                    <button id="quizNextBtn" class="btn-small">${currentQuestion === quizQuestions.length-1 ? 'Finish ✨' : 'Next ➔'}</button>
+                 </div>`;
+        document.getElementById('quizContainer').innerHTML = html;
+        
+        document.querySelectorAll('.quiz-option').forEach(opt => {
+            opt.addEventListener('click', (e) => {
+                const selected = parseInt(opt.dataset.opt);
+                userAnswers[currentQuestion] = selected;
+                document.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+                opt.classList.add('selected');
+                const correct = (selected === q.correct);
+                const feedback = document.getElementById('quizFeedback');
+                feedback.className = `quiz-feedback ${correct ? 'correct' : 'wrong'}`;
+                feedback.innerHTML = correct ? '✅ Correct! Great job, Maggie!' : `❌ Not quite. The correct answer is: ${q.opts[q.correct]}. Keep revising!`;
+            });
+        });
+        
+        document.getElementById('quizNextBtn').onclick = () => {
+            if (userAnswers[currentQuestion] === undefined) {
+                document.getElementById('quizFeedback').innerHTML = '⚠️ Please select an answer first!';
+                document.getElementById('quizFeedback').className = 'quiz-feedback wrong';
+                return;
+            }
+            if (currentQuestion < quizQuestions.length-1) {
+                currentQuestion++;
+                loadQuiz();
+            } else {
+                showResults();
+            }
+        };
+        if (document.getElementById('quizPrevBtn')) {
+            document.getElementById('quizPrevBtn').onclick = () => {
+                if (currentQuestion > 0) {
+                    currentQuestion--;
+                    loadQuiz();
+                }
+            };
+        }
+    }
+    
+    function showResults() {
+        let score = 0;
+        userAnswers.forEach((ans, idx) => { if (ans === quizQuestions[idx].correct) score++; });
+        const percent = Math.round((score/quizQuestions.length)*100);
+        let message = "";
+        if (percent >= 80) message = "🎬✨ AMAZING, MAGGIE! You're a literature star! Ready for that A! ✨🎬";
+        else if (percent >= 60) message = "📚 Good work! A few more revision sessions and you'll ace KCSE!";
+        else message = "💪 Keep going! Review the notes above and retake the quiz — you've got this!";
+        const html = `<div style="text-align: center; padding: 1rem;">
+                        <h3>🎯 Quiz Complete!</h3>
+                        <p style="font-size: 2rem; font-weight: bold; color: #ff6b9d;">${score}/${quizQuestions.length}</p>
+                        <p>${percent}%</p>
+                        <p>${message}</p>
+                        <button id="restartQuiz" class="btn-small" style="margin-top: 1rem;"><i class="fas fa-redo"></i> Retake Quiz</button>
+                      </div>`;
+        document.getElementById('quizContainer').innerHTML = html;
+        document.getElementById('restartQuiz').onclick = () => { currentQuestion = 0; userAnswers = []; loadQuiz(); };
+    }
+
+    // Download PDF Notes
+    function downloadNotes() {
+        let content = "🎬 MAGGIE'S KCSE LITERATURE COMPLETE REVISION NOTES 🎬\n";
+        content += "==================================================\n\n";
+        content += "📖 COMPULSORY TEXTS\n";
+        compulsoryBooks.forEach(b => {
+            content += `\n📚 ${b.title} by ${b.author}\n`;
+            content += `Synopsis: ${b.synopsis}\n`;
+            content += `Themes: ${b.themes.join(', ')}\n`;
+            content += `Characters: ${b.characters.map(c => c.split('—')[0]).join(', ')}\n`;
+            content += `Stylistic Devices: ${b.stylisticDevices.join(', ')}\n`;
+            content += `Essay Tip: ${b.essayTip}\n`;
+            content += `Key Quote: ${b.keyQuotes || 'N/A'}\n`;
+            content += "---\n";
+        });
+        content += "\n📖 OPTIONAL TEXTS\n";
+        optionalBooks.forEach(b => {
+            content += `\n📚 ${b.title} by ${b.author}\n`;
+            content += `Synopsis: ${b.synopsis}\n`;
+            content += `Themes: ${b.themes.join(', ')}\n`;
+            content += `Essay Tip: ${b.essayTip}\n---\n`;
+        });
+        content += "\n📖 KISWAHILI FASIHI\n";
+        kiswahiliBooks.forEach(b => {
+            content += `\n📚 ${b.title} by ${b.author}\n`;
+            content += `Synopsis: ${b.synopsis}\n`;
+            content += `Themes: ${b.themes.join(', ')}\n`;
+            content += `Essay Tip: ${b.essayTip}\n---\n`;
+        });
+        content += "\n💪 GOOD LUCK IN YOUR KCSE, MAGGIE! YOU'VE GOT THIS! 💪";
+        const blob = new Blob([content], {type: "text/plain"});
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "Maggie_KCSE_Literature_Complete_Notes.txt";
+        link.click();
+        URL.revokeObjectURL(link.href);
+    }
+
+    // Revision Tips
+    const tips = [
+        "📖 For essays, always: Introduction (thesis) → 3 body paragraphs (point + evidence + explanation) → Conclusion",
+        "🎭 'The Samaritan' uses dramatic irony — the audience knows the truth before the characters.",
+        "🌍 'Fathers of Nations' — the PhDs each represent different solutions: capitalism, socialism, Pan-Africanism.",
+        "🖌️ 'Artist of the Floating World' — the narrator is unreliable; question everything he says!",
+        "🦉 'A Parliament of Owls' — each animal represents a real political figure or group in Kenya.",
+        "💪 KCSE markers love when you use specific character names and quote briefly from the text!"
+    ];
+    
+    function randomTip() {
+        document.getElementById('quoteText').innerHTML = `<i class="fas fa-lightbulb"></i> ${tips[Math.floor(Math.random()*tips.length)]}`;
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+        renderAllBooks();
+        loadQuiz();
+        randomTip();
+        document.getElementById('newQuoteBtn').onclick = randomTip;
+        document.getElementById('downloadPdfBtn').onclick = downloadNotes;
+        document.getElementById('scrollToQuizBtn').onclick = () => document.getElementById('quizSection').scrollIntoView({ behavior: 'smooth' });
+    });
+</script>
+</body>
+</html>
